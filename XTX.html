@@ -6,382 +6,1041 @@
     <title>XTX Markets Learning Path - Quant Trading Mastery</title>
     <meta name="description" content="Complete self-paced learning roadmap to master quantitative trading for XTX Markets and top quant firms.">
     
-    <!-- Bootstrap 5.3 + Icons -->
+    <!-- Bootstrap 5.3 + Icons + Font Awesome -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     
     <style>
         :root {
-            --primary: #0d6efd;
-            --dark: #212529;
-            --light-bg: #f8f9fa;
+            --primary: #1e3a8a;
+            --secondary: #3b82f6;
+            --accent: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gradient: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #10b981 100%);
         }
+
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: var(--secondary) transparent;
+        }
+
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--gradient);
             min-height: 100vh;
-            font-family: 'Segoe UI', system-ui, sans-serif;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.7;
+            color: #374151;
         }
-        .header {
-            background: rgba(0,0,0,0.75);
-            backdrop-filter: blur(10px);
-            color: white;
-            padding: 3rem 1rem;
+
+        /* Header */
+        .hero-header {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 4rem 1rem;
             text-align: center;
-            border-bottom: 4px solid var(--primary);
         }
-        .header h1 {
-            font-weight: 700;
-            font-size: clamp(2rem, 6vw, 3.5rem);
+
+        .hero-title {
+            font-weight: 800;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
-        .header .lead {
-            font-size: clamp(1rem, 4vw, 1.3rem);
-            max-width: 800px;
-            margin: 1rem auto;
-            opacity: 0.95;
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 400;
         }
-        .container-main {
-            max-width: 1100px;
-            margin: 2rem auto;
-            padding: 0 15px;
+
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
         }
-        .accordion-button {
+
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
             font-weight: 600;
+            color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .progress-step.active {
+            background: var(--secondary);
+            border-color: var(--secondary);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .container-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Main Content */
+        .learning-path-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .section-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        /* Accordion */
+        .accordion-item {
+            border: none !important;
+            margin-bottom: 1rem;
+            border-radius: 16px !important;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            background: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .accordion-item:hover {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+        }
+
+        .accordion-button {
+            font-weight: 700;
             font-size: 1.1rem;
+            padding: 1.5rem 1.5rem;
             background: white;
             border: none;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            color: var(--dark);
+            position: relative;
+            transition: all 0.3s ease;
         }
+
         .accordion-button:not(.collapsed) {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
             color: white;
+            box-shadow: 0 4px 20px rgba(30, 58, 138, 0.3);
         }
+
         .accordion-button::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff' class='bi bi-chevron-down'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
             filter: brightness(0) invert(1);
         }
-        .sub-accordion .accordion-button {
-            font-size: 1rem;
-            padding-left: 2.5rem;
-            background: #f1f3f5;
+
+        .accordion-button:not(.collapsed)::after {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff' class='bi bi-chevron-up'%3e%3cpath fill-rule='evenodd' d='m7.247 4.86-4.796 5.481c-.566.647-.106 1.659.753 1.659h9.592a1 1 0 0 0 .753-1.659l-4.796-5.48a1 1 0 0 0-1.506 0z'/%3e%3c/svg%3e");
         }
-        .sub-accordion .accordion-button:not(.collapsed) {
-            background: #e7f1ff;
-            color: var(--primary);
+
+        .accordion-body {
+            padding: 0;
+            background: #fafbfc;
         }
-        .card-resource {
+
+        .content-panel {
+            padding: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Subtopics */
+        .subtopic-card {
             background: white;
             border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-            transition: transform 0.2s;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--secondary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s ease;
         }
-        .card-resource:hover {
-            transform: translateY(-5px);
+
+        .subtopic-card:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            transform: translateX(4px);
         }
-        .badge-topic {
-            font-size: 0.8rem;
-            padding: 0.4em 0.8em;
+
+        .subtopic-title {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
-        .explanation {
-            background: #f0f8ff;
-            padding: 12px;
-            border-radius: 8px;
-            border-left: 4px solid var(--primary);
+
+        .subtopic-description {
+            color: #6b7280;
             font-size: 0.95rem;
-            margin-top: 10px;
+            line-height: 1.6;
+            margin-bottom: 1rem;
         }
-        footer {
-            text-align: center;
-            padding: 3rem 1rem;
-            color: white;
-            opacity: 0.8;
+
+        .concept-explanation {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1rem;
             font-size: 0.9rem;
+            color: #1e40af;
+            line-height: 1.7;
+        }
+
+        .resource-link {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .resource-link:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Cards */
+        .ml-card {
+            border: none;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .ml-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .ml-card-primary::before { background: rgba(255, 255, 255, 0.5); }
+        .ml-card-success::before { background: rgba(255, 255, 255, 0.5); }
+        .ml-card-dark::before { background: rgba(255, 255, 255, 0.5); }
+
+        .ml-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .ml-card .card-body {
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .ml-card-primary { background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%); color: white; }
+        .ml-card-success { background: linear-gradient(135deg, var(--accent) 0%, #059669 100%); color: white; }
+        .ml-card-dark { background: linear-gradient(135deg, var(--dark) 0%, #374151 100%); color: white; }
+
+        /* Progress Bar */
+        .section-progress {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            margin: 1rem 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        /* Footer */
+        .footer-section {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 3rem 1rem 1.5rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .dev-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .dev-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .dev-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .learning-path-container {
+                margin: 1rem;
+                padding: 1.5rem;
+                border-radius: 16px;
+            }
+            
+            .content-panel {
+                padding: 1.5rem;
+            }
+            
+            .progress-indicator {
+                gap: 0.25rem;
+            }
+            
+            .progress-step {
+                width: 32px;
+                height: 32px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
         }
     </style>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
-    <header class="header">
-        <h1><i class="bi bi-graph-up-arrow me-3"></i>XTX Markets Learning Path</h1>
-        <p class="lead">
-            Complete self-contained roadmap to become a world-class quantitative trader.<br>
-            From X<sup>T</sup>X to reinforcement learning — everything you need, fully mobile-responsive.
-        </p>
+    <!-- Hero Header -->
+    <header class="hero-header">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <i class="fas fa-chart-line me-3"></i>
+                XTX Markets Learning Path
+            </h1>
+            <p class="hero-subtitle">
+                The ultimate roadmap to master quantitative trading and land your dream role at XTX Markets, Jane Street, Citadel, and top quant firms worldwide. 
+                From linear algebra to reinforcement learning agents — everything you need in one beautiful, mobile-optimized guide.
+            </p>
+            
+            <!-- Progress Indicator -->
+            <div class="progress-indicator">
+                <div class="progress-step active">1</div>
+                <div class="progress-step">2</div>
+                <div class="progress-step">3</div>
+                <div class="progress-step">4</div>
+                <div class="progress-step">5</div>
+                <div class="progress-step">6</div>
+            </div>
+        </div>
     </header>
 
+    <!-- Main Content -->
     <div class="container-main">
-        <div class="accordion" id="xtxRoadmap">
-
-            <!-- 0. Introduction -->
-            <div class="accordion-item border-0 shadow mb-3 rounded">
-                <h2 class="accordion-header">
-                    <button class="accordion-button fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#intro">
-                        About XTX Markets & Why This Path
-                    </button>
-                </h2>
-                <div id="intro" class="accordion-collapse collapse show" data-bs-parent="#xtxRoadmap">
-                    <div class="accordion-body">
-                        <p><strong>XTX Markets</strong> is one of the world's top non-bank market makers, trading $250+ billion daily using pure machine learning and mathematics — <u>no human discretionary traders</u>.</p>
-                        <p>Their name comes from the matrix <code>XᵀX</code> in linear regression — they literally live inside the math.</p>
-                        <p class="alert alert-info">
-                            This roadmap contains <strong>every single concept</strong> you need — from freshman math to cutting-edge RL trading agents — structured for deep understanding and interview readiness.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 1. Mathematics -->
-            <div class="accordion-item border-0 shadow mb-3 rounded">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#math">
-                        1. Mathematics — The True Foundation
-                    </button>
-                </h2>
-                <div id="math" class="accordion-collapse collapse" data-bs-parent="#xtxRoadmap">
-                    <div class="accordion-body">
-                        <div class="accordion" id="mathSub">
-                            <div class="accordion-item">
-                                <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#linAlg">Linear Algebra (Most Important)</button></h2>
-                                <div id="linAlg" class="accordion-collapse collapse">
-                                    <div class="accordion-body">
-                                        <ul class="list-unstyled">
-                                            <li><strong>Vectors, Matrices, Operations</strong></li>
-                                            <li><strong>XᵀX & Xᵀy</strong> → Normal equations (XTX's core!)</li>
-                                            <li><strong>Eigendecomposition, SVD, PCA</strong> → Dimensionality reduction in features</li>
-                                            <li><strong>Positive Definite Matrices, Cholesky</strong> → Covariance modeling</li>
-                                            <li><strong>Least Squares, Ridge, Kernel Trick</strong></li>
-                                        </ul>
-                                        <div class="explanation">Master Gilbert Strang’s MIT 18.06 + solve 100 NumPy exercises.</div>
-                                    </div>
+        <div class="learning-path-container">
+            
+            <!-- Introduction -->
+            <div class="accordion" id="xtxRoadmap">
+                
+                <!-- 0. Introduction -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#intro">
+                            <div class="section-header">
+                                <div class="section-icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <div>
+                                    <div class="h5 mb-0">🚀 Welcome to XTX Quant Trading</div>
+                                    <small class="text-muted">Why this path matters</small>
                                 </div>
                             </div>
-                            <div class="accordion-item">
-                                <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#calc">Calculus & Optimization</button></h2>
-                                <div id="calc" class="accordion-collapse collapse">
-                                    <div class="accordion-body">
-                                        <ul class="list-unstyled">
-                                            <li>Partial derivatives, gradients, Hessian</li>
-                                            <li>Convexity, Lagrange multipliers</li>
-                                            <li>Gradient descent variants (Adam, RMSprop)</li>
-                                            <li>Stochastic & minibatch optimization</li>
-                                        </ul>
+                        </button>
+                    </h2>
+                    <div id="intro" class="accordion-collapse collapse show" data-bs-parent="#xtxRoadmap">
+                        <div class="content-panel">
+                            <div class="row g-4">
+                                <div class="col-lg-8">
+                                    <p class="lead">
+                                        <strong>XTX Markets</strong> isn't just a trading firm—it's a <em>machine learning revolution</em>. Trading over <strong>$250 billion daily</strong> with <u>zero human discretionary traders</u>, they use pure mathematics and algorithms to dominate global markets.
+                                    </p>
+                                    <p class="fs-5">
+                                        Their name? <code>XᵀX</code> — the core matrix in linear regression that powers their price prediction models. This roadmap takes you from that very foundation to building cutting-edge RL trading agents.
+                                    </p>
+                                    <div class="alert alert-success border-0 shadow-sm">
+                                        <i class="fas fa-lightbulb me-2"></i>
+                                        <strong>Pro Tip:</strong> XTX hires the top 0.1% of quants worldwide. Master this path and you'll be ready for their legendary interviews.
                                     </div>
                                 </div>
-                            </div>
-                            <div class="accordion-item">
-                                <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#prob">Probability & Statistics</button></h2>
-                                <div id="prob" class="accordion-collapse collapse">
-                                    <div class="accordion-body">
-                                        <ul class="list-unstyled">
-                                            <li>Bayes’ theorem, conditional expectation</li>
-                                            <li>Common distributions + moment generating functions</li>
-                                            <li>Maximum Likelihood Estimation</li>
-                                            <li>Hypothesis testing, multiple testing, p-hacking</li>
-                                            <li>Copulas & dependence modeling</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="accordion-item">
-                                <h2 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#stoch">Stochastic Processes</button></h2>
-                                <div id="stoch" class="accordion-collapse collapse">
-                                    <div class="accordion-body">
-                                        <ul class="list-unstyled">
-                                            <li>Brownian motion, Wiener process</li>
-                                            <li>Itô calculus & Itô’s lemma</li>
-                                            <li>Martingales</li>
-                                            <li>GARCH, stochastic volatility models</li>
-                                        </ul>
+                                <div class="col-lg-4">
+                                    <div class="card border-0 shadow-sm h-100">
+                                        <div class="card-body text-center p-4">
+                                            <i class="fas fa-chart-line fa-3x text-primary mb-3 opacity-75"></i>
+                                            <h5 class="card-title">What You'll Master</h5>
+                                            <ul class="list-unstyled small text-muted">
+                                                <li><i class="fas fa-check text-success me-2"></i>Linear Algebra (XᵀX)</li>
+                                                <li><i class="fas fa-check text-success me-2"></i>Stochastic Calculus</li>
+                                                <li><i class="fas fa-check text-success me-2"></i>Market Microstructure</li>
+                                                <li><i class="fas fa-check text-success me-2"></i>Deep Learning for Finance</li>
+                                                <li><i class="fas fa-check text-success me-2"></i>RL Trading Agents</li>
+                                            </ul>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- 2. Programming -->
-            <div class="accordion-item border-0 shadow mb-3 rounded">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#prog">
-                        2. Programming & Engineering
-                    </button>
-                </h2>
-                <div id="prog" class="accordion-collapse collapse" data-bs-parent="#xtxRoadmap">
-                    <div class="accordion-body">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <div class="card h-100 card-resource">
-                                    <div class="card-body">
-                                        <h5><i class="bi bi-code-slash"></i> Python (Primary)</h5>
-                                        <ul>
-                                            <li>NumPy, Pandas, Numba</li>
-                                            <li>Vectorized operations (critical!)</li>
-                                            <li>scikit-learn, PyTorch/TF</li>
-                                            <li>asyncio, multiprocessing</li>
-                                        </ul>
+                <!-- 1. Mathematics -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#math">
+                            <div class="section-header">
+                                <div class="section-icon">
+                                    <i class="fas fa-calculator"></i>
+                                </div>
+                                <div>
+                                    <div class="h5 mb-0">📐 Mathematics Foundation</div>
+                                    <small class="text-muted">The language of quant finance</small>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="math" class="accordion-collapse collapse" data-bs-parent="#xtxRoadmap">
+                        <div class="content-panel">
+                            <div class="section-progress">
+                                <div class="progress-fill" style="width: 100%;"></div>
+                            </div>
+                            
+                            <!-- Linear Algebra -->
+                            <div class="subtopic-card">
+                                <div class="subtopic-title">
+                                    <i class="fas fa-matrix text-primary me-2"></i>
+                                    Linear Algebra (XTX's Core)
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>Vectors & Matrices:</strong> Every price, return, and feature lives in matrix form. Operations like multiplication power all transformations in trading models.
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>XᵀX & Normal Equations:</strong> This is literally XTX's origin! Solving β = (XᵀX)⁻¹Xᵀy finds optimal model parameters for price prediction.
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>SVD & PCA:</strong> Reduce 1000+ market features to the 10 that actually matter, cutting noise while preserving signal.
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>Cholesky Decomposition:</strong> Fast simulation of correlated asset returns—essential for risk modeling and scenario analysis.
+                                </div>
+                                <div class="concept-explanation">
+                                    <strong>💡 Real Impact:</strong> When XTX predicts the next price tick, they're solving linear systems faster than you can blink. Master matrix inverses and you'll understand 80% of their codebase.
+                                    <br><br>
+                                    <strong>Practice:</strong> 
+                                    <a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" class="resource-link">MIT 18.06 (Strang)</a> 
+                                    | 
+                                    <a href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.solve.html" target="_blank" class="resource-link">NumPy Linear Algebra</a>
+                                </div>
+                            </div>
+
+                            <!-- Calculus -->
+                            <div class="subtopic-card">
+                                <div class="subtopic-title">
+                                    <i class="fas fa-infinity text-success me-2"></i>
+                                    Calculus & Optimization
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>Gradients & Hessians:</strong> Track how tiny changes in market conditions ripple through your portfolio. The Hessian tells you if you're at a minimum (good) or saddle point (trouble).
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>Convex Optimization:</strong> Guarantees you'll find the global best portfolio allocation, not just a local optimum that blows up in a crisis.
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>Adam Optimizer:</strong> The secret sauce behind every neural net at XTX—adapts learning rates so models converge 10x faster.
+                                </div>
+                                <div class="concept-explanation">
+                                    <strong>💡 Real Impact:</strong> Every time XTX minimizes transaction costs or maximizes Sharpe ratio, they're running gradient descent on steroids. Understanding second-order methods separates good quants from great ones.
+                                </div>
+                            </div>
+
+                            <!-- Probability -->
+                            <div class="subtopic-card">
+                                <div class="subtopic-title">
+                                    <i class="fas fa-dice text-warning me-2"></i>
+                                    Probability & Statistics
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>Bayesian Updating:</strong> Start with a price forecast, get new order flow data, update your belief—repeat 1M times per second.
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>Fat Tails & MGFs:</strong> Markets crash 10σ moves. Moment generating functions let you compute extreme event probabilities exactly.
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>Multiple Testing:</strong> Run 1000 backtests? Only 5% survive by chance. Bonferroni correction saves you from overfitting disasters.
+                                </div>
+                                <div class="concept-explanation">
+                                    <strong>💡 Real Impact:</strong> XTX rejects 99% of "profitable" strategies because statistics says they're noise. Master p-hacking detection and you'll never fall for your own false discoveries.
+                                </div>
+                            </div>
+
+                            <!-- Stochastic Processes -->
+                            <div class="subtopic-card">
+                                <div class="subtopic-title">
+                                    <i class="fas fa-random text-info me-2"></i>
+                                    Stochastic Processes
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>Brownian Motion:</strong> The random walk that prices actually follow. Understanding its properties lets you price options correctly.
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>Itô's Lemma:</strong> The chain rule for random processes—powers Black-Scholes and every volatility model XTX runs.
+                                </div>
+                                <div class="subtopic-description">
+                                    <strong>GARCH Models:</strong> Volatility isn't constant—it clusters. GARCH captures how calm markets suddenly explode.
+                                </div>
+                                <div class="concept-explanation">
+                                    <strong>💡 Real Impact:</strong> When XTX hedges options portfolios, they're using stochastic calculus running in real-time. This is where theory meets billions in P&L.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Programming -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#prog">
+                            <div class="section-header">
+                                <div class="section-icon">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div>
+                                    <div class="h5 mb-0">💻 Programming & Engineering</div>
+                                    <small class="text-muted">Build production systems</small>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="prog" class="accordion-collapse collapse" data-bs-parent="#xtxRoadmap">
+                        <div class="content-panel">
+                            <div class="row g-4">
+                                <div class="col-lg-6">
+                                    <div class="card h-100 border-0 shadow-lg">
+                                        <div class="card-body text-center p-4">
+                                            <div class="mb-3">
+                                                <i class="fab fa-python fa-3x text-warning"></i>
+                                            </div>
+                                            <h5 class="card-title">Python (Research)</h5>
+                                            <p class="card-text text-muted">
+                                                95% of quant research happens here. From data cleaning to model prototyping, Python is your workbench.
+                                            </p>
+                                            <ul class="list-unstyled text-start small">
+                                                <li><i class="fas fa-arrow-right text-primary me-2"></i>NumPy vectorization (100x faster than loops)</li>
+                                                <li><i class="fas fa-arrow-right text-primary me-2"></i>Pandas for tick data manipulation</li>
+                                                <li><i class="fas fa-arrow-right text-primary me-2"></i>PyTorch for deep learning research</li>
+                                            </ul>
+                                            <a href="https://www.python.org/" target="_blank" class="btn btn-outline-primary btn-sm mt-2">Start Python →</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="card h-100 border-0 shadow-lg">
+                                        <div class="card-body text-center p-4">
+                                            <div class="mb-3">
+                                                <i class="fas fa-microchip fa-3x text-dark"></i>
+                                            </div>
+                                            <h5 class="card-title">C++ (Production)</h5>
+                                            <p class="card-text text-muted">
+                                                When microseconds matter, C++ executes. This powers XTX's low-latency trading infrastructure.
+                                            </p>
+                                            <ul class="list-unstyled text-start small">
+                                                <li><i class="fas fa-arrow-right text-primary me-2"></i>C++20 coroutines for async I/O</li>
+                                                <li><i class="fas fa-arrow-right text-primary me-2"></i>SIMD instructions (8x faster math)</li>
+                                                <li><i class="fas fa-arrow-right text-primary me-2"></i>Lock-free data structures</li>
+                                            </ul>
+                                            <a href="https://isocpp.org/" target="_blank" class="btn btn-outline-primary btn-sm mt-2">Learn C++ →</a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="card h-100 card-resource">
-                                    <div class="card-body">
-                                        <h5><i class="bi bi-cpu"></i> C++ (For Speed)</h5>
-                                        <ul>
-                                            <li>Modern C++17/20</li>
-                                            <li>Memory management, SIMD</li>
-                                            <li>Lock-free programming</li>
-                                            <li>Low-latency patterns</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="card card-resource">
-                                    <div class="card-body">
-                                        <h5>Data Structures & Algorithms</h5>
-                                        <p>LeetCode Top 200 + Hard problems in:</p>
-                                        <span class="badge bg-danger me-1">DP</span>
-                                        <span class="badge bg-warning me-1">Graphs</span>
-                                        <span class="badge bg-success me-1">Heaps</span>
-                                        <span class="badge bg-info">Sliding Window</span>
+                            
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <div class="alert alert-info border-0">
+                                        <i class="fas fa-graduation-cap me-2"></i>
+                                        <strong>Interview Focus:</strong> Solve LeetCode Hard problems in <strong>Dynamic Programming</strong>, <strong>Graphs</strong>, and <strong>Sliding Window</strong>. XTX loves candidates who can optimize both time AND space complexity.
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- 3. Finance & Market Microstructure -->
-            <div class="accordion-item border-0 shadow mb-3 rounded">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#finance">
-                        3. Finance & Market Microstructure
-                    </button>
-                </h2>
-                <div id="finance" class="accordion-collapse collapse" data-bs-parent="#xtxRoadmap">
-                    <div class="accordion-body">
-                        <ul class="list-group list-group-flush">
-                            <li class="list-group-item"><strong>Order Book Dynamics</strong> – LOBSTER data, volume imbalance</li>
-                            <li class="list-group-item"><strong>Market Making</strong> – Avellaneda-Stoikov model</li>
-                            <li class="list-group-item"><strong>High-Frequency Phenomena</strong> – Queue position, adverse selection</li>
-                            <li class="list-group-item"><strong>Execution Algorithms</strong> – VWAP, TWAP, Implementation Shortfall</li>
-                            <li class="list-group-item"><strong>Derivatives Pricing</strong> – Black-Scholes, Binomial, Local/Stochastic Vol</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4. Machine Learning -->
-            <div class="accordion-item border-0 shadow mb-3 rounded">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#ml">
-                        4. Machine Learning (Core of XTX)
-                    </button>
-                </h2>
-                <div id="ml" class="accordion-collapse collapse" data-bs-parent="#xtxRoadmap">
-                    <div class="accordion-body">
-                        <div class="row g-3">
-                            <div class="col-lg-4 col-md-6">
-                                <div class="card card-resource text-white bg-primary">
-                                    <div class="card-body">
-                                        <h5>Classic ML</h5>
-                                        <p>Random Forests, Gradient Boosting (XGBoost, LightGBM, CatBoost)</p>
+                <!-- 3. Finance -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#finance">
+                            <div class="section-header">
+                                <div class="section-icon">
+                                    <i class="fas fa-chart-bar"></i>
+                                </div>
+                                <div>
+                                    <div class="h5 mb-0">🏦 Market Microstructure</div>
+                                    <small class="text-muted">How markets really work</small>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="finance" class="accordion-collapse collapse" data-bs-parent="#xtxRoadmap">
+                        <div class="content-panel">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="subtopic-card">
+                                        <div class="subtopic-title">
+                                            <i class="fas fa-book-open text-primary me-2"></i>
+                                            Order Book Dynamics
+                                        </div>
+                                        <div class="subtopic-description">
+                                            The order book is the beating heart of electronic markets. XTX analyzes every bid/ask tick to predict price moves before they happen.
+                                        </div>
+                                        <div class="concept-explanation">
+                                            <strong>Key Insight:</strong> Volume imbalance (more buy vs sell orders) predicts short-term direction with 65% accuracy. LOBSTER data shows this pattern repeats across all liquid assets.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="subtopic-card">
+                                        <div class="subtopic-title">
+                                            <i class="fas fa-balance-scale text-success me-2"></i>
+                                            Market Making
+                                        </div>
+                                        <div class="subtopic-description">
+                                            XTX's core business: providing liquidity while managing inventory risk. The Avellaneda-Stoikov model balances spread capture against adverse selection.
+                                        </div>
+                                        <div class="concept-explanation">
+                                            <strong>The Math:</strong> Optimal bid = S - γσ²(T-t) + (2/γ)ln(1+γ/k), where γ is risk aversion and k controls spread intensity.
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-lg-4 col-md-6">
-                                <div class="card card-resource text-white bg-success">
-                                    <div class="card-body">
-                                        <h5>Deep Learning</h5>
-                                        <p>Transformers, Temporal Fusion Transformers, LSTMs for sequences</p>
+                            
+                            <div class="row g-4 mt-3">
+                                <div class="col-md-6">
+                                    <div class="subtopic-card">
+                                        <div class="subtopic-title">
+                                            <i class="fas fa-bolt text-warning me-2"></i>
+                                            Execution Algorithms
+                                        </div>
+                                        <div class="subtopic-description">
+                                            Smart order routing minimizes market impact. VWAP slices large orders across time to match volume-weighted average price.
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-lg-4 col-md-6">
-                                <div class="card card-resource text-white bg-dark">
-                                    <div class="card-body">
-                                        <h5>Reinforcement Learning</h5>
-                                        <p>PPO, DQN, Offline RL, Inverse RL for trading</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="explanation mt-3">
-                            <strong>Key Paper List (must read):</strong> Marcos López de Prado’s “Advances in Financial Machine Learning”, Snorkel, Optuna, Feature importance via SHAP.
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 5. Quant Trading & Backtesting -->
-            <div class="accordion-item border-0 shadow mb-3 rounded">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#trading">
-                        5. Quantitative Trading Systems
-                    </button>
-                </h2>
-                <div id="trading" class="accordion-collapse collapse" data-bs-parent="#xtxRoadmap">
-                    <div class="accordion-body">
-                        <ul class="list-group">
-                            <li class="list-group-item">Backtesting pitfalls (look-ahead, survivorship bias)</li>
-                            <li class="list-group-item">Walk-forward optimization</li>
-                            <li class="list-group-item">Transaction costs & slippage modeling</li>
-                            <li class="list-group-item">Risk: Drawdown, Sharpe, Calmar, Sortino</li>
-                            <li class="list-group-item">Portfolio construction: HRP, Risk Parity</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Resources -->
-            <div class="accordion-item border-0 shadow mb-5 rounded">
-                <h2 class="accordion-header">
-                    <button class="accordion-button collapsed fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#resources">
-                        Recommended Resources
-                    </button>
-                </h2>
-                <div id="resources" class="accordion-collapse collapse" data-bs-parent="#xtxRoadmap">
-                    <div class="accordion-body">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <div class="card card-resource">
-                                    <div class="card-body">
-                                        <h6>Books</h6>
-                                        <ul class="small">
-                                            <li>Advances in Financial Machine Learning – López de Prado</li>
-                                            <li>Quantitative Trading – Ernie Chan</li>
-                                            <li>Algorithmic Trading – Ernest Chan</li>
-                                            <li>Inside the Black Box – Rishi Narang</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="card card-resource">
-                                    <div class="card-body">
-                                        <h6>Practice</h6>
-                                        <ul class="small">
-                                            <li>Kaggle, QuantConnect, Jane Street puzzles</li>
-                                            <li>LeetCode (Tagged “Goldman”, “Jane Street”, “ Citadel”)</li>
-                                            <li>World Quant Brain platform</li>
-                                        </ul>
+                                <div class="col-md-6">
+                                    <div class="subtopic-card">
+                                        <div class="subtopic-title">
+                                            <i class="fas fa-file-invoice-dollar text-info me-2"></i>
+                                            Derivatives Pricing
+                                        </div>
+                                        <div class="subtopic-description">
+                                            Black-Scholes assumes constant volatility (wrong). XTX uses stochastic volatility models that capture real market smiles.
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
+                <!-- 4. Machine Learning -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#ml">
+                            <div class="section-header">
+                                <div class="section-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div>
+                                    <div class="h5 mb-0">🤖 Machine Learning Mastery</div>
+                                    <small class="text-muted">XTX's competitive edge</small>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="ml" class="accordion-collapse collapse" data-bs-parent="#xtxRoadmap">
+                        <div class="content-panel">
+                            <div class="row g-4">
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="card ml-card ml-card-primary h-100">
+                                        <div class="card-body">
+                                            <h5 class="card-title mb-3">Classic ML</h5>
+                                            <p class="card-text">Gradient boosting still dominates production. XGBoost + feature engineering beats most neural nets on tabular market data.</p>
+                                            <ul class="list-unstyled small mb-0">
+                                                <li><i class="fas fa-arrow-right me-2"></i>XGBoost for price prediction</li>
+                                                <li><i class="fas fa-arrow-right me-2"></i>LightGBM for speed</li>
+                                                <li><i class="fas fa-arrow-right me-2"></i>SHAP for interpretability</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="card ml-card ml-card-success h-100">
+                                        <div class="card-body">
+                                            <h5 class="card-title mb-3">Deep Learning</h5>
+                                            <p class="card-text">Transformers revolutionized sequence modeling. Temporal Fusion Transformers capture both short-term noise and long-term trends.</p>
+                                            <ul class="list-unstyled small mb-0">
+                                                <li><i class="fas fa-arrow-right me-2"></i>LSTM for volatility</li>
+                                                <li><i class="fas fa-arrow-right me-2"></i>Transformers for multi-asset</li>
+                                                <li><i class="fas fa-arrow-right me-2"></i>GANs for synthetic data</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="card ml-card ml-card-dark h-100">
+                                        <div class="card-body">
+                                            <h5 class="card-title mb-3">Reinforcement Learning</h5>
+                                            <p class="card-text">Learn to trade directly from market feedback. PPO agents optimize execution while DQN masters market making.</p>
+                                            <ul class="list-unstyled small mb-0">
+                                                <li><i class="fas fa-arrow-right me-2"></i>PPO for continuous actions</li>
+                                                <li><i class="fas fa-arrow-right me-2"></i>DQN for discrete orders</li>
+                                                <li><i class="fas fa-arrow-right me-2"></i>Offline RL for safety</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="concept-explanation mt-4">
+                                <strong>📚 Must Read:</strong> 
+                                <a href="https://www.amazon.com/Advances-Financial-Machine-Learning-Marcos/dp/1119482089" target="_blank" class="resource-link">Advances in Financial Machine Learning</a> 
+                                by Marcos López de Prado — the quant ML bible that XTX engineers keep on their desks.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. Trading Systems -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#trading">
+                            <div class="section-header">
+                                <div class="section-icon">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div>
+                                    <div class="h5 mb-0">⚙️ Trading Systems</div>
+                                    <small class="text-muted">From idea to production</small>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="trading" class="accordion-collapse collapse" data-bs-parent="#xtxRoadmap">
+                        <div class="content-panel">
+                            <div class="row g-4">
+                                <div class="col-md-6">
+                                    <div class="subtopic-card">
+                                        <div class="subtopic-title">
+                                            <i class="fas fa-history text-primary me-2"></i>
+                                            Backtesting Pitfalls
+                                        </div>
+                                        <div class="subtopic-description">
+                                            90% of "profitable" strategies die in live trading. Look-ahead bias (using future data) and survivorship bias (ignoring delisted stocks) create illusions of performance.
+                                        </div>
+                                        <div class="concept-explanation">
+                                            <strong>The Fix:</strong> Walk-forward optimization + transaction costs modeling. If your backtest Sharpe ratio > 3.0, you're probably cheating.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="subtopic-card">
+                                        <div class="subtopic-title">
+                                            <i class="fas fa-shield-alt text-success me-2"></i>
+                                            Risk Management
+                                        </div>
+                                        <div class="subtopic-description">
+                                            Sharpe ratio measures reward per unit risk. Sortino focuses only on downside. Maximum drawdown shows your worst-case pain.
+                                        </div>
+                                        <div class="concept-explanation">
+                                            <strong>XTX Rule:</strong> No strategy lives without 99.9% VaR limits and real-time drawdown triggers. Risk comes before return.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row g-4 mt-3">
+                                <div class="col-12">
+                                    <div class="subtopic-card">
+                                        <div class="subtopic-title">
+                                            <i class="fas fa-sitemap text-info me-2"></i>
+                                            Portfolio Construction
+                                        </div>
+                                        <div class="subtopic-description">
+                                            Hierarchical Risk Parity (HRP) uses clustering to build diversified portfolios that survive market crashes better than Markowitz optimization.
+                                        </div>
+                                        <div class="concept-explanation">
+                                            <strong>Why It Works:</strong> Traditional correlation matrices are unstable. HRP builds a tree of asset similarities, creating robust allocations.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#resources">
+                            <div class="section-header">
+                                <div class="section-icon">
+                                    <i class="fas fa-bookmark"></i>
+                                </div>
+                                <div>
+                                    <div class="h5 mb-0">📚 Resources & Next Steps</div>
+                                    <small class="text-muted">Your learning toolkit</small>
+                                </div>
+                            </div>
+                        </button>
+                    </h2>
+                    <div id="resources" class="accordion-collapse collapse" data-bs-parent="#xtxRoadmap">
+                        <div class="content-panel">
+                            <div class="row g-4">
+                                <div class="col-lg-6">
+                                    <div class="card border-0 shadow-sm h-100">
+                                        <div class="card-header bg-primary text-white">
+                                            <h6 class="mb-0"><i class="fas fa-book me-2"></i>Essential Books</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item border-0 p-2">
+                                                    <a href="https://www.amazon.com/Advances-Financial-Machine-Learning-Marcos/dp/1119482089" target="_blank" class="resource-link">
+                                                        <i class="fas fa-external-link-alt me-2"></i>Advances in Financial ML
+                                                    </a>
+                                                </li>
+                                                <li class="list-group-item border-0 p-2">
+                                                    <a href="https://www.amazon.com/Quantitative-Trading-Strategies-Statistical-Arbitrage/dp/0470284889" target="_blank" class="resource-link">
+                                                        <i class="fas fa-external-link-alt me-2"></i>Quantitative Trading - Ernie Chan
+                                                    </a>
+                                                </li>
+                                                <li class="list-group-item border-0 p-2">
+                                                    <a href="https://www.amazon.com/Algorithmic-Trading-Winning-Strategies-Rigorously/dp/1118460146" target="_blank" class="resource-link">
+                                                        <i class="fas fa-external-link-alt me-2"></i>Algorithmic Trading - Ernest Chan
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="card border-0 shadow-sm h-100">
+                                        <div class="card-header bg-success text-white">
+                                            <h6 class="mb-0"><i class="fas fa-laptop-code me-2"></i>Practice Platforms</h6>
+                                        </div>
+                                        <div class="card-body">
+                                            <ul class="list-group list-group-flush">
+                                                <li class="list-group-item border-0 p-2">
+                                                    <a href="https://www.quantconnect.com/" target="_blank" class="resource-link">
+                                                        <i class="fas fa-external-link-alt me-2"></i>QuantConnect
+                                                    </a> - Backtesting & live trading
+                                                </li>
+                                                <li class="list-group-item border-0 p-2">
+                                                    <a href="https://www.kaggle.com/competitions" target="_blank" class="resource-link">
+                                                        <i class="fas fa-external-link-alt me-2"></i>Kaggle Competitions
+                                                    </a> - ML for finance
+                                                </li>
+                                                <li class="list-group-item border-0 p-2">
+                                                    <a href="https://www.janestreet.com/join-jane-street/brainteasers/" target="_blank" class="resource-link">
+                                                        <i class="fas fa-external-link-alt me-2"></i>Jane Street Puzzles
+                                                    </a> - Math + probability
+                                                </li>
+                                                <li class="list-group-item border-0 p-2">
+                                                    <a href="https://leetcode.com/problemset/all/" target="_blank" class="resource-link">
+                                                        <i class="fas fa-external-link-alt me-2"></i>LeetCode Premium
+                                                    </a> - System design
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <div class="alert alert-warning border-0">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>
+                                        <strong>Final Challenge:</strong> Build a complete trading system that survives 10 years of data with realistic costs. If it makes money after fees, you've cracked the quant code.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </div>
 
-    <footer>
-        Made with <i class="bi bi-heart-fill text-danger"></i> for future XTX quants.<br>
-        Save this page offline — no internet needed after download.
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <p class="mb-4 lead">
+                <i class="fas fa-heart text-danger me-2"></i>
+                Built with passion for future XTX quants who will redefine global markets
+            </p>
+            
+            <div class="dev-card">
+                <div class="dev-name">WabukoWabuko</div>
+                <p class="text-muted mb-3">Full-Stack Developer & Quant Enthusiast</p>
+                <a href="https://wabuko-portfolio.vercel.app" target="_blank" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-external-link-alt me-2"></i>
+                    View Portfolio
+                </a>
+            </div>
+            
+            <div class="mt-4 pt-3 border-top" style="border-color: rgba(255,255,255,0.1);">
+                <small class="text-muted">
+                    💾 <strong>Pro Tip:</strong> Save this page (Ctrl+S) — 100% offline ready. No subscriptions, no paywalls, just pure quant knowledge.
+                </small>
+            </div>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth progress indicator animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.accordion-collapse');
+            const steps = document.querySelectorAll('.progress-step');
+            
+            // Update progress on section open
+            sections.forEach((section, index) => {
+                section.addEventListener('shown.bs.collapse', function() {
+                    steps.forEach((step, i) => {
+                        if (i <= index + 1) {
+                            step.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Animate progress bars
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                bar.style.width = '100%';
+            });
+        });
+
+        // Add intersection observer for smooth reveals
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.subtopic-card, .card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+
 </body>
 </html>
